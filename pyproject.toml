@@ -12,5 +12,8 @@ requires-python = ">=3.11"
 dependencies = ["jinja2>=3.1"]
 keywords = ["chat-template", "huggingface", "transformers", "jinja", "llm-testing", "tool-calling"]
 
+[project.scripts]
+chat-template-check = "chat_template_check.cli:main"
+
 [project.urls]
 Repository = "https://github.com/NHTanvir/chat-template-check"
