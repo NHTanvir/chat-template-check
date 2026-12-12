@@ -18,6 +18,27 @@ pip install git+https://github.com/NHTanvir/chat-template-check
 
 Python 3.11+. The only dependency is Jinja2.
 
+## Use it
+
+```bash
+chat-template-check ./my-model                          # a model folder
+chat-template-check chat_template.jinja                 # one file
+chat-template-check Qwen/Qwen3-0.6B                     # a model on the Hub
+chat-template-check org/model --revision refs/pr/5      # a Hub pull request
+```
+
+For Hub models it downloads `tokenizer_config.json` and `chat_template.jinja`, nothing else.
+
+```text
+PASS  generation_prompt: adds '<|im_start|>assistant\n'
+PASS  content: ok
+WARN  prefix_stability: reasoning is removed from earlier turns, so prompt caches miss there
+WARN  roles: a message with an unknown role disappears without an error
+PASS  tool_calls: ok
+```
+
+Add `--strict` to fail on warnings, `--json` for machine-readable output, or `--check NAME` to run one check. Exit codes: `0` ok, `1` a check failed, `2` the template can't be loaded.
+
 ## What it checks
 
 | Check | Fails when |
