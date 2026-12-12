@@ -39,6 +39,16 @@ PASS  tool_calls: ok
 
 Add `--strict` to fail on warnings, `--json` for machine-readable output, or `--check NAME` to run one check. Exit codes: `0` ok, `1` a check failed, `2` the template can't be loaded.
 
+## Use it in pytest
+
+Installing the package adds a `chat_template_check` fixture:
+
+```python
+def test_template(chat_template_check):
+    chat_template_check("path/to/model")                  # fails the test on FAIL
+    chat_template_check("path/to/model", strict=True)     # also on WARN
+```
+
 ## What it checks
 
 | Check | Fails when |
@@ -50,6 +60,10 @@ Add `--strict` to fail on warnings, `--json` for machine-readable output, or `--
 | `tool_calls` | a tool call, its arguments or the tool result is missing, or the template crashes |
 
 Each check reports `PASS`, `WARN`, `FAIL` or `SKIP`. Removing old reasoning from history is a `WARN`, because many models do it on purpose.
+
+## Limits
+
+It uses Jinja2, like transformers. llama.cpp and vLLM may use other Jinja engines, and those can behave differently. It does not test `parse_response` or response templates yet.
 
 ## License
 
