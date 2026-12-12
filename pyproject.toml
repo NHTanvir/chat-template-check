@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "chat-template-check"
+version = "0.1.0"
+description = "chat-template-check is a Python CLI and pytest plugin that tests Hugging Face chat templates."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["jinja2>=3.1"]
+keywords = ["chat-template", "huggingface", "transformers", "jinja", "llm-testing", "tool-calling"]
+
+[project.urls]
+Repository = "https://github.com/NHTanvir/chat-template-check"
