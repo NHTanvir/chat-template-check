@@ -15,5 +15,11 @@ keywords = ["chat-template", "huggingface", "transformers", "jinja", "llm-testin
 [project.scripts]
 chat-template-check = "chat_template_check.cli:main"
 
+[project.optional-dependencies]
+pytest = ["pytest>=8"]
+
+[project.entry-points.pytest11]
+chat_template_check = "chat_template_check.pytest_plugin"
+
 [project.urls]
 Repository = "https://github.com/NHTanvir/chat-template-check"
